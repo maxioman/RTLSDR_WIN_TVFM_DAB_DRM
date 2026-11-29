@@ -11,23 +11,34 @@ A native Windows (and cross-platform macOS / Linux) C++17 OpenGL3 / Dear ImGui a
 - **Supported TV Standards**: PAL B/G, PAL I, PAL D/K, NTSC M, SECAM L.
 - **Channel Presets**: VHF Band I/III (CH 1–12) and UHF Band IV/V (CH 14–69).
 
+![Analog TV Viewer](docs/images/analog_tv_viewer.jpg)
+
 ### 2. VHF / UHF Spectrum Analyser & 2D Waterfall
 - Real-time radix-2 FFT power spectrum with Max Hold, exponential averaging, peak readout, and 2D scrolling waterfall spectrogram (**Turbo**, **Viridis**, **Plasma**, **Fire**).
 
-### 3. AM / FM Wideband Spectrum Sweep & Demodulator
-- Stepped wideband scanner with stitched spectrum, waterfall, click-to-tune, and real-time **AM / NFM / WFM** demodulation with selectable 50 µs / 75 µs de-emphasis, squelch, RSSI meter, and AF audio scope.
+![VHF/UHF Spectrum Analyser & 2D Waterfall](docs/images/spectrum_waterfall.jpg)
 
-### 4. DAB+ Tuner & Mode I OFDM Analyzer (NEW)
+### 3. AM / FM & MW / SW Wideband Spectrum Sweep & Demodulator
+- Stepped wideband scanner with stitched spectrum, waterfall, click-to-tune, and real-time **AM / NFM / WFM** demodulation with selectable 50 µs / 75 µs de-emphasis, squelch, RSSI meter, and AF audio scope.
+- **LW / MW / Shortwave Analog AM Sweep**: One-click presets for **LW (`0.15–0.30 MHz`)**, **MW (`0.53–1.71 MHz`)**, individual SW broadcast meter bands (**49m, 41m, 31m, 25m, 19m, 16m**), **SW Low (`3–14.4 MHz`)**, and **SW Full (`3–26.1 MHz`)** with automatic **4096-point high-resolution FFT** for narrow spans, `±9/5/1 kHz` channel stepper, and inline HF Direct Sampling controls.
+
+![AM/FM & MW/SW Wideband Sweep & Demodulator](docs/images/am_fm_sweep_demod.jpg)
+
+### 4. DAB+ Tuner & Mode I OFDM Analyzer
 - **Complete ETSI EN 300 401 Channel Tables**: All **41 VHF Band III blocks** (`5A` 174.928 MHz – `13F` 239.200 MHz) and **23 L-Band blocks** (`LA` 1452.960 MHz – `LW` 1490.624 MHz).
 - **Mode I OFDM Engine**: Automatic resampling to 2.048 MSPS (plus one-click `Set 2.048 MSPS` button), Null-symbol frame envelope dip detection, Cyclic-Prefix fine timing & CFO tracking, 2048-point FFT 1536-carrier **DQPSK Constellation**, **MER / SNR (dB)**, **Channel Impulse Response (PRS CIR)**, and **1.536 MHz spectral mask**.
 - **Band Auto-Scanner**: Automatically steps across Band III or L-Band and builds a clickable table of detected ensembles.
 
+![DAB+ Digital Radio Tuner & Mode I OFDM Analyzer](docs/images/dab_plus_tuner.jpg)
+
 ### 5. Native DRM30 & DRM+ Demodulator and Audio Decoder (ETSI ES 201 980 + Fraunhofer FDK-AAC)
-- **Full In-App ETSI ES 201 980 Receiver**: Runs natively inside the app with zero external software required — cyclic-prefix mode auto-detection (**Modes A / B / C / D / E**), integer + fractional CFO acquisition, time-reference pilot frame sync, 2D pilot-aided channel equalization, **FAC** (CRC-8), **SDC** (CRC-16, Entities 0/1/8/9/12: multiplex config, UTF-8 service labels, UTC time, audio config), **MSC** cell de-interleaving (`D=1/5/6`) + iterative Multistage Decoding (MSD) K=7 Viterbi, and Clause 6.5 **Text Message** decoding.
+- **Full In-App ETSI ES 201 980 Receiver**: Runs natively inside the app with zero external software required — 8-symbol peak-to-valley cyclic-prefix mode auto-detection (**Modes A / B / C / D / E**, rejecting AM/CW carriers and white noise), integer + fractional CFO acquisition, time-reference pilot frame sync, 2D pilot-aided channel equalization, **FAC** (CRC-8), **SDC** (CRC-16, Entities 0/1/8/9/12: multiplex config, UTF-8 service labels, UTC time, audio config), **MSC** cell de-interleaving (`D=1/5/6`) + iterative Multistage Decoding (MSD) K=7 Viterbi, and Clause 6.5 **Text Message** decoding.
 - **Built-in Fraunhofer `fdk-aac` Audio Decoder**: Vendored statically in `vendor/fdk-aac/` for native in-app **xHE-AAC (USAC)** and **DRM HE-AAC / SBR / PS** decoding straight to your speakers, with clickable decoded service selection.
-- **DRM30 (LW / MW / Shortwave, 150 kHz – 30 MHz)** & **DRM+ (VHF Band I/II/III, 96 kHz Mode E)**: Bandwidth presets (`4.5` – `20 kHz` / `96 kHz`), curated LW/MW/SW/VHF presets, and preset scanner.
-- **HF Front-End Controls**: One-click **RTL-SDR Direct Sampling** (`Off`, `I-ADC`, `Q-ADC` for RTL-SDR Blog V3/V4) and **HF Upconverter LO Offset** (`0 MHz`, `SpyVerter +120 MHz`, `Ham It Up +125 MHz`, or custom MHz).
+- **Regional Broadcast Lists & Region Scanner**: Built-in regional DRM30/DRM+ tables (**Middle East / MENA**, **Europe**, **Asia-Pacific**, **Americas**, **DRM+ VHF**) with transmitter site, power, propagation notes, live UTC clock, and one-click **SCAN REGION**.
+- **HF Front-End Controls**: One-click **RTL-SDR Direct Sampling** (`Off`, `I-ADC`, `Q-ADC` for RTL-SDR Blog V3/V4), **Invert I/Q (`V3 >14.4 MHz`)**, and **HF Upconverter LO Offset** (`0 MHz`, `SpyVerter +120 MHz`, `Ham It Up +125 MHz`, or custom MHz).
 - **Optional 12 kHz-IF Dream Bridge**: Still available in the Audio Output dropdown if you want to pipe a 12 kHz real IF carrier via VB-Audio Virtual Cable to external Dream DRM.
+
+![Native DRM30 & DRM+ Demodulator and Audio Decoder](docs/images/drm_tuner_decoder.jpg)
 
 ### 6. Native Windows Support
 - **Winsock2 `rtl_tcp` Client**: Connects to local `rtl_tcp.exe` or a remote Raspberry Pi.
