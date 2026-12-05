@@ -1,0 +1,62 @@
+name: Windows Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up MinGW-w64 and build tools
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
+
+      - name: Build Windows executable
+        shell: msys2 {0}
+        run: |
+          cmake -S . -B build_windows -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build_windows --config Release --parallel
+
+      - name: Package executable and runtime files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dist = Join-Path $PWD 'dist'
+          New-Item -ItemType Directory -Path $dist -Force | Out-Null
+
+          $runtimeFiles = Get-ChildItem -Path 'build_windows' -File | Where-Object {
+            $_.Extension -in @('.exe', '.dll', '.bmp')
+          }
+          if (-not ($runtimeFiles | Where-Object { $_.Name -eq 'RtlSdrTvSpectrum.exe' })) {
+            throw 'RtlSdrTvSpectrum.exe was not produced by the build.'
+          }
+          $runtimeFiles | Copy-Item -Destination $dist
+          Copy-Item 'README.md' -Destination $dist
+          Compress-Archive -Path (Join-Path $dist '*') -DestinationPath 'RtlSdrTvSpectrum-windows-x64.zip' -Force
+
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "windows-$($env:GITHUB_SHA.Substring(0, 12))"
+          gh release create $tag 'RtlSdrTvSpectrum-windows-x64.zip' `
+            --title "Windows build $($env:GITHUB_SHA.Substring(0, 7))" `
+            --notes "Automated Windows x64 build from commit $env:GITHUB_SHA." `
+            --target $env:GITHUB_SHA
